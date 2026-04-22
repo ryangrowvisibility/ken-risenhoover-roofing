@@ -1,26 +1,104 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --wheat: oklch(94% 0.025 82);
+  --ink: oklch(16% 0.015 50);
+  --oak: oklch(40% 0.06 52);
+  --brass: oklch(70% 0.13 78);
+  --burgundy: oklch(38% 0.12 25);
+  --moss: oklch(44% 0.08 140);
+  --stone: oklch(88% 0.015 72);
+  --rule: oklch(16% 0.015 50 / 0.16);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--wheat);
+  --color-foreground: var(--ink);
+  --color-oak: var(--oak);
+  --color-brass: var(--brass);
+  --color-burgundy: var(--burgundy);
+  --color-moss: var(--moss);
+  --color-stone: var(--stone);
+  --font-display: var(--font-display);
+  --font-serif: var(--font-serif);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+html { background: var(--wheat) !important; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--wheat) !important;
+  color: var(--ink);
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
+
+.display {
+  font-family: var(--font-display), Georgia, serif;
+  font-feature-settings: "dlig", "ss01";
+  letter-spacing: -0.015em;
+}
+
+.serif {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+.mono {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  letter-spacing: 0.04em;
+}
+
+.hairline { border-color: var(--rule); }
+
+.crest {
+  border: 1.5px solid var(--oak);
+  padding: 3px 10px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--oak);
+}
+
+.bbb-badge {
+  background: var(--oak);
+  color: var(--wheat);
+  padding: 6px 14px;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  display: inline-block;
+}
+
+.ornament {
+  display: inline-block;
+  vertical-align: middle;
+  margin: 0 12px;
+}
+
+.brass-rule {
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--brass), transparent);
+}
+
+.crest-seal {
+  position: relative;
+  border: 2px double var(--oak);
+  border-radius: 6px;
+  padding: 18px 24px;
+  background: var(--wheat);
+}
+
+.skip-link { position: absolute; left: -9999px; top: 8px; background: var(--ink); color: var(--wheat); padding: 8px 12px; border-radius: 4px; z-index: 9999; }
+.skip-link:focus { left: 16px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.rise { animation: rise 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
